@@ -18,7 +18,16 @@ This fork of [niri-wm/niri](https://github.com) (`v26.04`) removes `systemd` dep
 - **Runit-aware `niri-session`:** Manages user-level `runsvdir` trees, D-Bus activation environments, and service cleanup on exit.
 - **XBPS template:** Includes a ready-to-use template in `void/template`.
 
-## Void Linux Installation
+## Core Features & Architecture
+
+- **Scrollable Tiling:** Windows arrange in columns on an infinite rightward strip without resizing existing windows; monitors maintain independent window strips and dynamic vertical workspaces.
+- **Key Capabilities:** Dynamic GNOME-style workspaces, an overview zoom-out mode, built-in screenshot UI, `xdg-desktop-portal-gnome` screencasting with privacy blockouts, touchpad/mouse gestures, tabbed window grouping, custom gradient borders, background blur, animations, live-reloading config, and screen reader support.
+- **Media & Talks:** Documentation includes upstream developer talks, interviews, and LWN deep-dives available via the original repository links.
+- **Status & Compatibility:** Stable for daily use with multi-monitor support, fractional scaling, NVIDIA compatibility, floating windows (since 25.01), input device mapping, and Xwayland integration via `xwayland-satellite`.
+
+For full upstream documentation, media links, contribution guidelines, and community channels (Matrix/Discord), please refer to the complete README structure in the referenced repository.
+
+## Installation
 
 ### 1. Install Dependencies & Enable Services
 
@@ -93,13 +102,3 @@ Log out (or reboot if you just joined `_seatd`), then start the session from a T
 ```bash
 niri-session
 ```
-
-
-## Core Features & Architecture
-
-- **Scrollable Tiling:** Windows arrange in columns on an infinite rightward strip without resizing existing windows; monitors maintain independent window strips and dynamic vertical workspaces.
-- **Key Capabilities:** Dynamic GNOME-style workspaces, an overview zoom-out mode, built-in screenshot UI, `xdg-desktop-portal-gnome` screencasting with privacy blockouts, touchpad/mouse gestures, tabbed window grouping, custom gradient borders, background blur, animations, live-reloading config, and screen reader support.
-- **Media & Talks:** Documentation includes upstream developer talks, interviews, and LWN deep-dives available via the original repository links.
-- **Status & Compatibility:** Stable for daily use with multi-monitor support, fractional scaling, NVIDIA compatibility, floating windows (since 25.01), input device mapping, and Xwayland integration via `xwayland-satellite`.
-
-For full upstream documentation, media links, contribution guidelines, and community channels (Matrix/Discord), please refer to the complete README structure in the referenced repository.
