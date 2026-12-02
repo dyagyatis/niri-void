@@ -59,7 +59,7 @@ sudo usermod -aG _seatd "\$USER"
 #### Option A: Direct Build with Cargo
 
 ```bash
-git clone https://github.com
+git clone https://github.com/dyagyatis/niri-void
 cd niri-void
 
 cargo build --release --no-default-features --features dbus,runit,xdp-gnome-screencast
