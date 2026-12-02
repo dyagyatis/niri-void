@@ -1,5 +1,5 @@
 <h1 align="center"><img alt="niri" src="https://github.com/user-attachments/assets/07d05cd0-d5dc-4a28-9a35-51bae8f119a0"></h1>
-<p align="center"><strong>niri-void</strong> — A scrollable-tiling Wayland compositor adapted for <strong>Void Linux</strong> and <strong>runit</strong>.</p>
+<p align="center">A scrollable-tiling Wayland compositor adapted for <strong>Void Linux</strong> and <strong>runit</strong>.</p>
 <p align="center">
     <a href="https://matrix.to/#/#niri:matrix.org"><img alt="Matrix" src="https://img.shields.io/badge/matrix-%23niri-blue?logo=matrix"></a>
     <a href="https://github.com/niri-wm/niri/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/niri-wm/niri"></a>
