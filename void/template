@@ -1,0 +1,27 @@
+# Template file for 'niri-void'
+pkgname=niri-void
+version=25.08
+revision=1
+build_style=cargo
+configure_args="--no-default-features --features dbus,runit,xdp-gnome-screencast"
+hostmakedepends="pkg-config clang rust cargo"
+makedepends="wayland-devel libxkbcommon-devel libinput-devel mesa-devel
+ libseat-devel pango-devel cairo-devel pipewire-devel libdisplay-info-devel
+ glib-devel eudev-libudev-devel"
+depends="dbus xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-gnome
+ at-spi2-core pipewire wireplumber"
+short_desc="Scrollable-tiling Wayland compositor adapted for Void Linux and runit"
+maintainer="dyagyatis <dyagyatis@://github.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com"
+conflicts="niri"
+provides="niri-${version}_${revision}"
+
+do_install() {
+	vbin target/${RUST_TARGET}/release/niri
+	vbin resources/niri-session
+	vinstall resources/niri.desktop 644 usr/share/wayland-sessions
+	vinstall resources/niri-portals.conf 644 usr/share/xdg-desktop-portal
+	vinstall resources/default-config.kdl 644 usr/share/doc/niri
+	vlicense LICENSE
+}
