@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-    <a href="#void-linux-installation">Void Installation</a> | <a href="https://github.com/niri-wm/niri/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/niri-wm/niri?logo=github"></a>
+    <a href="#void-linux-installation">Void Installation</a> | <a href="https://niri-wm.github.io/niri/Getting-Started.html">Getting Started</a> | <a href="https://niri-wm.github.io/niri/Configuration%3A-Introduction.html">Configuration</a> | <a href="https://github.com/niri-wm/niri/discussions/325">Setup&nbsp;Showcase</a>
 </p>
 
 ## What's Different in `niri-void`
