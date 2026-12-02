@@ -20,9 +20,80 @@ This fork of [niri-wm/niri](https://github.com) (`v26.04`) removes `systemd` dep
 
 ## Void Linux Installation
 
-1. **System Prerequisites:** Install and enable `dbus` and a seat manager (`seatd` or `elogind`). Enable NVIDIA DRM KMS if necessary.
-2. **Building the `.xbps` Package:** Clone `void-packages`, copy `void/template`, build with `xbps-src`, and install.
-3. **Background Utilities via User `runit`:** Place user services in `~/.local/service/` and load environment variables using `chpst -e "$XDG_RUNTIME_DIR/niri-env"`.
+### 1. Install Dependencies & Enable Services
+
+Install build dependencies, portals, PipeWire, and basic Wayland utilities:
+
+```bash
+sudo xbps-install -S \
+  git pkg-config clang rust cargo \
+  wayland-devel libxkbcommon-devel libinput-devel mesa-devel \
+  libseat-devel pango-devel cairo-devel pipewire-devel \
+  libdisplay-info-devel glib-devel eudev-libudev-devel \
+  dbus seatd xdg-desktop-portal xdg-desktop-portal-gtk \
+  xdg-desktop-portal-gnome at-spi2-core pipewire wireplumber \
+  xwayland-satellite waybar fuzzel alacritty
+```
+
+Enable `dbus` and `seatd` services via `runit`, and add your user to the `_seatd` group:
+
+```bash
+sudo ln -s /etc/sv/dbus /var/service/
+sudo ln -s /etc/sv/seatd /var/service/
+sudo usermod -aG _seatd "\$USER"
+```
+
+> **NVIDIA Users:** Install the proprietary `nvidia` driver and enable DRM KMS by adding `nvidia_drm.modeset=1 nvidia_drm.fbdev=1` to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then run `sudo update-grub` and reboot.
+
+### 2. Build and Install
+
+#### Option A: Direct Build with Cargo
+
+```bash
+git clone https://github.com
+cd niri-void
+
+cargo build --release --no-default-features --features dbus,runit,xdp-gnome-screencast
+
+sudo install -Dm755 target/release/niri /usr/local/bin/niri
+sudo install -Dm755 resources/niri-session /usr/local/bin/niri-session
+sudo install -Dm644 resources/niri.desktop /usr/local/share/wayland-sessions/niri.desktop
+sudo install -Dm644 resources/niri-portals.conf /usr/local/share/xdg-desktop-portal/niri-portals.conf
+```
+
+#### Option B: Build an `.xbps` Package via `xbps-src`
+
+```bash
+git clone https://github.com
+cd void-packages
+./xbps-src binary-bootstrap
+
+mkdir -p srcpkgs/niri-void
+cp /path/to/niri-void/void/template srcpkgs/niri-void/
+
+./xbps-src pkg niri-void
+sudo xbps-install --repository=hostdir/binpkgs niri-void
+```
+
+### 3. User `runit` Services & Launch
+
+To manage background utilities (such as `waybar` or `mako`) with user-level `runit`, create a service directory in `~/.local/service/` and load the session variables exported by `niri` using `chpst -e`:
+
+```bash
+mkdir -p ~/.local/service/waybar
+cat << 'EOF' > ~/.local/service/waybar/run
+#!/bin/sh
+exec chpst -e "\$XDG_RUNTIME_DIR/niri-env" waybar 2>&1
+EOF
+chmod +x ~/.local/service/waybar/run
+```
+
+Log out (or reboot if you just joined `_seatd`), then start the session from a TTY or display manager:
+
+```bash
+niri-session
+```
+
 
 ## Core Features & Architecture
 
