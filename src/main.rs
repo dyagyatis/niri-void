@@ -303,7 +303,20 @@ fn import_environment() {
     if cfg!(feature = "dinit") {
         write!(init_system_import, "dinitctl setenv {variables};").unwrap();
     }
-
+    if cfg!(feature = "runit") {
+        write!(
+            init_system_import,
+            "if [ -n \"$XDG_RUNTIME_DIR\" ]; then \
+                mkdir -p \"$XDG_RUNTIME_DIR/niri-env\"; \
+                for v in {variables}; do \
+                    eval \"val=\\$$v\"; \
+                    if [ -n \"$val\" ]; then printf '%s' \"$val\" > \"$XDG_RUNTIME_DIR/niri-env/$v\"; fi; \
+                done; \
+            fi;"
+        )
+        .unwrap();
+    }
+    
     let rv = Command::new("/bin/sh")
         .args([
             "-c",
