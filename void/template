@@ -1,6 +1,5 @@
-# Template file for 'niri-void'
 pkgname=niri-void
-version=25.08
+version=26.04
 revision=1
 build_style=cargo
 configure_args="--no-default-features --features dbus,runit,xdp-gnome-screencast"
