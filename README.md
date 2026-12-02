@@ -56,7 +56,7 @@ sudo usermod -aG _seatd "\$USER"
 
 ### 2. Build and Install
 
-#### Option A: Direct Build with Cargo
+#### Direct Build with Cargo
 
 ```bash
 git clone https://github.com/dyagyatis/niri-void
@@ -70,7 +70,7 @@ sudo install -Dm644 resources/niri.desktop /usr/local/share/wayland-sessions/nir
 sudo install -Dm644 resources/niri-portals.conf /usr/local/share/xdg-desktop-portal/niri-portals.conf
 ```
 
-#### Option B: Build an `.xbps` Package via `xbps-src`
+#### Build an `.xbps` Package via `xbps-src`
 
 ```bash
 git clone https://github.com
